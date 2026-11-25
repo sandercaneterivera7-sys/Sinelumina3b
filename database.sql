@@ -76,18 +76,18 @@ CREATE TABLE bookings (
 -- Organizer login: organizer@sinelumina.test / admin@123
 -- Viewer logins:   viewer1@sinelumina.test ... viewer5@sinelumina.test / student@123
 INSERT INTO users (id, name, email, password, role) VALUES
-(1, 'Film Society Organizer', 'organizer@sinelumina.test', '$2y$10$m0iRuf.UClztFTXtVpcduuAzQa5/yAmsZaQAdn.WCV6X8uF/bGvD.', 'organizer'),
-(2, 'Viewer One',   'viewer1@sinelumina.test', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer'),
-(3, 'Viewer Two',   'viewer2@sinelumina.test', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer'),
-(4, 'Viewer Three', 'viewer3@sinelumina.test', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer'),
-(5, 'Viewer Four',  'viewer4@sinelumina.test', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer'),
-(6, 'Viewer Five',  'viewer5@sinelumina.test', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer');
+(1, 'Film Society Organizer', 'organizer@sinelumina.com', '$2y$10$m0iRuf.UClztFTXtVpcduuAzQa5/yAmsZaQAdn.WCV6X8uF/bGvD.', 'organizer'),
+(2, 'Sander', 'sandercaneterivera7@gmail.com', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer'),
+(3, 'Elbertjoy',   'elebertjoy@gmail.com', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer'),
+(4, 'Dadads', 'Dadads@gmail.com', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer'),
+(5, 'Nico',  'Nicomedes@gmail.com', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer'),
+(6, 'Chad',  'chadhartley@gmail.com', '$2y$10$1Ho2EUoJCvpdKsqz2nw3D.cmqgeV2l4TCE7jzazYYkMa6LRIlNEZi', 'viewer');
 
 -- Screenings
 INSERT INTO screenings (id, movie_title, screening_date, screening_time, description) VALUES
 (1, 'Spirited Away', '2026-12-05', '18:00:00', 'Opening night of the LCC Film Society season.'),
 (2, 'Parasite',      '2026-12-12', '18:00:00', 'Second screening of the season.'),
-(3, 'Your Name',     '2026-12-19', '17:30:00', 'Holiday special screening.');
+(3, 'The Last Suffer','2026-12-19', '17:30:00', 'Holiday special screening.');
 
 -- Seats: rows A to E, seat numbers 1 to 8 (40 seats)
 -- IDs run in order: A1=1 ... A8=8, B1=9 ... B8=16, C1=17 ... E8=40
