@@ -1,0 +1,14 @@
+### 1. Log in as Sander
+POST http://localhost/it304-3b-canete-sander/api/login.php
+Content-Type: application/json
+
+{"email":"sandercaneterivera7@gmail.com","password":"student@123"}
+
+### 2. Fifth seat (should fail with 409)
+POST http://localhost/it304-3b-canete-sander/api/bookings.php
+Content-Type: application/json
+
+{"screening_id":1,"seat_id":5}
+
+### 3. Seat map for screening 1
+GET http://localhost/it304-3b-canete-sander/api/seats.php?screening_id=1
