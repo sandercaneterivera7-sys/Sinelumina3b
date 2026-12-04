@@ -1,12 +1,4 @@
 <?php
-// Shared helpers for every API file:  require __DIR__ . '/db.php';
-//
-// Database settings are loaded from ONE of these (first one found):
-//   1. ../../config.php        -> created for you on the server (staging and production).
-//                                 Never commit your own config.php there.
-//   2. config.local.php        -> YOUR laptop. Copy config.local.example.php to config.local.php
-//                                 and edit it. It is in .gitignore, so it never gets pushed.
-
 declare(strict_types=1);
 
 function load_config(): array {
@@ -41,8 +33,6 @@ function json_in(): array {
     return is_array($data) ? $data : [];
 }
 
-// Turn any uncaught error into a JSON 500. The details go to the PHP error log
-// (on the server: your private log page), not to the browser.
 set_exception_handler(function (Throwable $e) {
     error_log($e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
     json_out(['error' => 'Server error'], 500);

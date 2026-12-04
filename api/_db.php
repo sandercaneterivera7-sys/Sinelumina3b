@@ -1,18 +1,22 @@
 <?php
-const DB_HOST = 'localhost';
-const DB_NAME = 'sinelumina';
-const DB_USER = 'root';
-const DB_PASS = '';
-const DEBUG   = true;   
+const DEBUG = false;
+
+function load_config(): array {
+    $server = __DIR__ . '/../../config.php';
+    if (is_file($server)) return require $server;
+    $local = __DIR__ . '/config.local.php';
+    if (is_file($local)) return require $local;
+    fail(500, 'No database config.');
+}
 
 ini_set('display_errors', '0'); 
 
-// ---------- database ----------
 function db(): PDO {
     static $pdo = null;
     if ($pdo === null) {
-        $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+        $c = load_config();
+        $dsn = 'mysql:host=' . $c['db_host'] . ';dbname=' . $c['db_name'] . ';charset=utf8mb4';
+        $pdo = new PDO($dsn, $c['db_user'], $c['db_pass'], [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES   => false,
@@ -72,8 +76,6 @@ function get_paging(int $defaultPerPage = 10): array {
     $per = min($per, 100);
     return ['page' => $page, 'per_page' => $per, 'offset' => ($page - 1) * $per];
 }
-
-// $fromWhere example: "screenings s WHERE s.id > ?"   $params = values for the ? marks
 function paged_query(string $fromWhere, array $params, string $columns, string $orderBy, array $paging): array {
     $pdo = db();
 
@@ -107,7 +109,7 @@ if ($origin !== '' && in_array(parse_url($origin, PHP_URL_HOST), ['localhost', '
     header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
     header('Vary: Origin');
 }
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {   // browser "preflight" check
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { 
     http_response_code(204);
     exit;
 }
