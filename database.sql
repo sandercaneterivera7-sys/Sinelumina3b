@@ -54,41 +54,41 @@ VALUES
     1,
     'Film Society Organizer',
     'organizer@sinelumina.com',
-    '$2y$10$xeLT2iTKmnn1Ae7w7SeuUuCTLSy384TF6AtxuQ8Kk3XqadzB3UCDm',
+    '$2y$10$MgfaYDklDzDIYHU0ToVzMO9RXoW2Yc5zCDbhpI6Kw.S2IDUfIm1Sa',
     'organizer'
   ),
   (
     2,
-    'Viewer One',
-    'viewer1@example.com',
+    'Sander',
+    'sander@example.com',
     '$2y$10$xeLT2iTKmnn1Ae7w7SeuUuCTLSy384TF6AtxuQ8Kk3XqadzB3UCDm',
     'viewer'
   ),
   (
     3,
-    'Viewer Two',
-    'viewer2@example.com',
+    'Dodoy',
+    'dodoy@example.com',
     '$2y$10$xeLT2iTKmnn1Ae7w7SeuUuCTLSy384TF6AtxuQ8Kk3XqadzB3UCDm',
     'viewer'
   ),
   (
     4,
-    'Viewer Three',
-    'viewer3@example.com',
+    'Dadads',
+    'dadads@example.com',
     '$2y$10$xeLT2iTKmnn1Ae7w7SeuUuCTLSy384TF6AtxuQ8Kk3XqadzB3UCDm',
     'viewer'
   ),
   (
     5,
-    'Viewer Four',
-    'viewer4@example.com',
+    'Chad',
+    'chad@example.com',
     '$2y$10$xeLT2iTKmnn1Ae7w7SeuUuCTLSy384TF6AtxuQ8Kk3XqadzB3UCDm',
     'viewer'
   ),
   (
     6,
-    'Viewer Five',
-    'viewer5@example.com',
+    'Elebertjoy',
+    'elbertjoy@example.com',
     '$2y$10$xeLT2iTKmnn1Ae7w7SeuUuCTLSy384TF6AtxuQ8Kk3XqadzB3UCDm',
     'viewer'
   );
